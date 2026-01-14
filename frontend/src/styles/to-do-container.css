@@ -1,0 +1,67 @@
+
+.to-do-cont{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 55%;
+    aspect-ratio: 0.75/1;
+    border-radius: 15px;
+    border: 5px solid #d4d1d1;
+}
+
+.input-container{
+    display: flex;
+    width: 85%;
+    height: 9%;
+    background-color: #f3f3f3;
+    margin-top: 8%;
+    border-radius: 50px;
+}
+
+.task-input-box{
+    height: 100%;
+    width: 85%;
+    border-radius: 50px;
+    background-color: transparent;
+    border: none;
+    font-size: 125%;
+    padding-left: 5%;
+}
+
+.task-add-button{
+    transition: 0.2s ease;
+    height: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 50px;
+    margin-left: auto;
+    border: none;
+    background-color: tomato;
+    color: white;
+    font-size: 120%;
+}
+
+.task-add-button:hover{
+    transition: 0.2s ease;
+    cursor: pointer;
+    opacity: 0.9;
+    scale: 1.05;
+}
+
+.task-add-button:active{
+    scale: 0.85;
+}
+
+.task-holder{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 85%;
+    height: 70%;
+    margin-top: 10%;
+    border-radius: 15px;
+    background-color: #f3f3f3;
+    padding-top: 4%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    
+}
