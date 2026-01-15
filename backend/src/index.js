@@ -10,11 +10,13 @@ app.use(cors())
 class Task {
     title;
     isComplete;
+    id;
 
-    constructor(title, isComplete) {
+    constructor(title, isComplete, id) {
 
         this.title = title
         this.isComplete = isComplete
+        this.id = id
     }
 
     toggleCompletion(){
@@ -23,13 +25,14 @@ class Task {
 }
 
 const tasks = []
+let cur_id = 0;
 
 
 
 app.post('/addTask', (req, res) => {
     const taskName = req.body.taskTitle
 
-    tasks.push(new Task(taskName, false))
+    tasks.push(new Task(taskName, false, cur_id++))
 
     console.log(tasks)
     
@@ -41,21 +44,33 @@ app.post('/addTask', (req, res) => {
 app.post('/checkTask', (req, res) => {
     const taskIndex = req.body.taskIndex
 
-    if(0 <= taskIndex && taskIndex< tasks.length){
-        tasks[taskIndex].toggleCompletion()
+    for(let i = 0; i < tasks.length; i++){
+        if(tasks[i].id  == taskIndex){
+            tasks[i].toggleCompletion()
+        }
     }
 
+
     console.log(tasks)
-    res.send('OK')
+    res.status(200).json({
+        taskList: tasks
+    })
 
 })
 
 app.post('/deleteTask', (req, res) => {
     const taskIndex = req.body.taskIndex;
 
-    if(0 <= taskIndex && taskIndex < tasks.length){
-        tasks.splice(taskIndex, 1)
+    for(let i = 0; i < tasks.length; i++){
+        if(tasks[i].id  == taskIndex){
+            tasks.splice(i, 1)
+        }
     }
+
+    console.log(tasks)
+    res.status(200).json({
+        taskList: tasks
+    })
 })
 
 app.listen(3000, () => {

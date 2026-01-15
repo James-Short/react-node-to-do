@@ -36,6 +36,11 @@
     scale: 1.07;
 }
 
+.check-task-button:active{
+    scale: 0.8;
+    border: 5px solid rgb(195, 195, 195);
+}
+
 .task-title{
     width: 80%;
     overflow: hidden;
@@ -62,4 +67,8 @@
     cursor: pointer;
     transform: 0.2s ease;
     opacity: 0.75;
+}
+
+.delete-task-button:active{
+    scale: 0.8;
 }
