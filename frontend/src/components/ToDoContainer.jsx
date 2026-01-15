@@ -8,7 +8,25 @@ function ToDoContainer(){
 
     function handleSubmit(){
         if(input != ""){
-            alert(input);
+
+            fetch("http://localhost:3000/addTask", {
+                
+                method: "Post",
+
+                headers: {"Content-type": "application/json"},
+
+                body: JSON.stringify({ taskTitle: input })
+            })
+            .then(response => {
+                if(!response.ok){
+                    throw new Error("Error: " + response.status)
+                }
+                return response.json()
+            })
+            .then(data => {
+                alert(data)
+            })
+
             setInput("");
         }
     }
